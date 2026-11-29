@@ -1,0 +1,34 @@
+
+name: Extract MNM Cloudflare ZIP
+
+on:
+  push:
+    paths:
+      - "mnm-cloudflare.zip"
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p mnm-cloudflare
+          unzip -o mnm-cloudflare.zip -d mnm-cloudflare
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mnm-cloudflare
+          git commit -m "Extract MNM Cloudflare files" || echo "No changes"
+          git push
